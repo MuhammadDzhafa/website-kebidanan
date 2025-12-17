@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kesehatan Ibu & Anak - Informasi Kebidanan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            color: #1a202c;
+            background: #f7fafc;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        nav {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 1001;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* Menu Desktop */
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a {
+            color: #4a5568;
+            text-decoration: none;
+            transition: color 0.3s, transform 0.3s;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #2d3748;
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 1.5rem 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0); }
+            to { transform: translateY(-100px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            opacity: 0.95;
+            font-weight: 300;
+            line-height: 1.6;
+            margin: 0 auto 2rem;
+            max-width: 90%;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            margin-bottom: 1rem;
+            color: #2d3748;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            color: #718096;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 1rem;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15);
+        }
+
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            color: #2d3748;
+            margin-bottom: 1.2rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #4a5568;
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .card ul {
+            margin-left: 1.5rem;
+            color: #4a5568;
+        }
+
+        .card li {
+            margin-bottom: 0.7rem;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border-left: 5px solid #667eea;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .info-box h3 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .info-box p {
+            color: #4a5568;
+            line-height: 1.8;
+        }
+
+        .info-box ul {
+            margin-top: 1rem;
+            margin-left: 1.5rem;
+            color: #4a5568;
+        }
+
+        .info-box li {
+            margin-bottom: 0.6rem;
+        }
+
+        .emergency {
+            background: linear-gradient(135deg, #fc8181 0%, #f56565 100%);
+            color: white;
+            padding: 2.5rem 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            margin: 3rem 0;
+            box-shadow: 0 10px 30px rgba(245, 101, 101, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .emergency::before {
+            content: '⚠️';
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .emergency h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .emergency p {
+            font-size: 1rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tip-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .tip-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .tip-item h4 {
+            color: #2d3748;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .tip-item p {
+            color: #4a5568;
+            line-height: 1.7;
+        }
+
+        .tip-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            margin-right: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .stats-section {
+            background: white;
+            padding: 3rem 1.5rem;
+            margin: 3rem 0;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+            gap: 2rem;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: white;
+            padding: 3rem 1.5rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #cbd5e0;
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: #a0aec0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                height: 100vh;
+                background: white;
+                flex-direction: column;
+                justify-content: center;
+                gap: 2rem;
+                padding: 2rem;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                transition: right 0.3s ease;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links a {
+                font-size: 1.1rem;
+                padding: 0.5rem 0;
+            }
+            
+            .hero {
+                padding: 3rem 1rem 5rem;
+                min-height: auto;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .emergency {
+                padding: 2rem 1rem;
+                margin: 2rem 0;
+            }
+            
+            .emergency::before {
+                font-size: 100px;
+            }
+            
+            footer {
+                padding: 2rem 1rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .card-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 1.5rem;
+            }
+            
+            .nav-links {
+                width: 100%;
+            }
+            
+            .info-box {
+                padding: 1.25rem;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">🤱</div>
+                <span>MaternalCare</span>
+            </div>
+            
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" onclick="closeMenu()">Beranda</a></li>
+                <li><a href="#kehamilan" onclick="closeMenu()">Kehamilan</a></li>
+                <li><a href="#persalinan" onclick="closeMenu()">Persalinan</a></li>
+                <li><a href="#nifas" onclick="closeMenu()">Nifas</a></li>
+                <li><a href="#bayi" onclick="closeMenu()">Bayi</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">✨ Panduan Kesehatan Terpercaya</div>
+            <h1>Kesehatan Ibu & Anak</h1>
+            <p>Informasi lengkap dan terpercaya tentang kehamilan, persalinan, masa nifas, dan perawatan bayi untuk keluarga Indonesia</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">40</div>
+                    <div class="stat-label">Minggu Kehamilan</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Fase Persalinan</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Bulan ASI Eksklusif</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">40</div>
+                    <div class="stat-label">Hari Masa Nifas</div>
+                </div>
+            </div>
+        </div>
+
+        <section class="section" id="kehamilan">
+            <h2 class="section-title">Masa Kehamilan</h2>
+            <p class="section-subtitle">Memahami perjalanan 9 bulan yang luar biasa dari konsepsi hingga kelahiran, dengan panduan lengkap untuk setiap trimester</p>
+            
+            <div class="info-box">
+                <h3>📅 Trimester Kehamilan</h3>
+                <p>Kehamilan dibagi menjadi 3 trimester, masing-masing sekitar 3 bulan. Setiap trimester memiliki perkembangan dan perubahan yang berbeda.</p>
+            </div>
+
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">1️⃣</div>
+                    <h3>Trimester 1 (0-12 minggu)</h3>
+                    <p>Fase kritis pembentukan organ vital janin dan adaptasi tubuh ibu.</p>
+                    <ul>
+                        <li>Pembentukan organ vital janin</li>
+                        <li>Morning sickness umum terjadi</li>
+                        <li>Kelelahan dan perubahan mood</li>
+                        <li>Pemeriksaan USG pertama</li>
+                        <li>Konsumsi asam folat penting</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">2️⃣</div>
+                    <h3>Trimester 2 (13-26 minggu)</h3>
+                    <p>Periode yang lebih nyaman dengan perkembangan janin yang pesat.</p>
+                    <ul>
+                        <li>Perut mulai membesar</li>
+                        <li>Gerakan janin mulai terasa</li>
+                        <li>Energi mulai meningkat</li>
+                        <li>USG untuk mengetahui jenis kelamin</li>
+                        <li>Perlu perhatikan nutrisi</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">3️⃣</div>
+                    <h3>Trimester 3 (27-40 minggu)</h3>
+                    <p>Persiapan akhir menuju persalinan dengan pemantauan intensif.</p>
+                    <ul>
+                        <li>Persiapan persalinan</li>
+                        <li>Bayi terus berkembang pesat</li>
+                        <li>Sering merasa tidak nyaman</li>
+                        <li>Kontraksi palsu mungkin terjadi</li>
+                        <li>Pemeriksaan rutin lebih sering</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tips-grid">
+                <div class="tip-item">
+                    <span class="tip-number">1</span>
+                    <strong>Nutrisi Seimbang:</strong> Konsumsi makanan bergizi dengan protein, kalsium, zat besi, dan vitamin
+                </div>
+                <div class="tip-item">
+                    <span class="tip-number">2</span>
+                    <strong>Pemeriksaan Rutin:</strong> Kunjungi bidan/dokter minimal 4 kali selama kehamilan
+                </div>
+                <div class="tip-item">
+                    <span class="tip-number">3</span>
+                    <strong>Istirahat Cukup:</strong> Tidur 7-9 jam per hari dan hindari stres berlebihan
+                </div>
+                <div class="tip-item">
+                    <span class="tip-number">4</span>
+                    <strong>Olahraga Ringan:</strong> Jalan kaki, yoga hamil, atau senam hamil teratur
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="persalinan">
+            <h2 class="section-title">Proses Persalinan</h2>
+            <p class="section-subtitle">Memahami tahapan persalinan dan persiapan yang diperlukan untuk menyambut kelahiran buah hati</p>
+
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">🚨</div>
+                    <h3>Tanda-tanda Persalinan</h3>
+                    <p>Kenali tanda-tanda bahwa persalinan sudah dekat:</p>
+                    <ul>
+                        <li>Kontraksi teratur dan makin sering</li>
+                        <li>Keluar lendir bercampur darah</li>
+                        <li>Pecah ketuban</li>
+                        <li>Pembukaan serviks</li>
+                        <li>Tekanan pada panggul</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">⏱️</div>
+                    <h3>Tahapan Persalinan</h3>
+                    <p>Empat fase penting dalam proses melahirkan:</p>
+                    <ul>
+                        <li><strong>Kala 1:</strong> Pembukaan 1-10 cm</li>
+                        <li><strong>Kala 2:</strong> Proses mengejan dan lahirnya bayi</li>
+                        <li><strong>Kala 3:</strong> Lahirnya plasenta</li>
+                        <li><strong>Kala 4:</strong> 2 jam pasca persalinan</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🎒</div>
+                    <h3>Persiapan Persalinan</h3>
+                    <p>Checklist yang perlu disiapkan sebelum hari H:</p>
+                    <ul>
+                        <li>Tas persiapan untuk rumah sakit</li>
+                        <li>Baju bayi dan perlengkapan</li>
+                        <li>Dokumen penting</li>
+                        <li>Rencana transportasi</li>
+                        <li>Dukungan pendamping persalinan</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="emergency">
+            <h3>⚠️ Segera ke Fasilitas Kesehatan Jika:</h3>
+            <p>Pendarahan hebat • Pecah ketuban berbau • Tidak ada gerakan janin • Kontraksi sangat kuat • Tekanan darah tinggi • Demam tinggi</p>
+        </div>
+
+        <section class="section" id="nifas">
+            <h2 class="section-title">Masa Nifas (Pasca Persalinan)</h2>
+            <p class="section-subtitle">Pemulihan dan perawatan setelah melahirkan untuk kesehatan optimal ibu dan bayi</p>
+
+            <div class="info-box">
+                <h3>🩺 Apa itu Masa Nifas?</h3>
+                <p>Masa nifas adalah periode 40 hari setelah melahirkan, di mana tubuh ibu kembali ke kondisi sebelum hamil. Perawatan yang tepat sangat penting untuk pemulihan optimal dan pencegahan komplikasi.</p>
+            </div>
+
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">💫</div>
+                    <h3>Perubahan Fisik</h3>
+                    <p>Adaptasi tubuh setelah melahirkan:</p>
+                    <ul>
+                        <li>Pengeluaran darah nifas (lochia)</li>
+                        <li>Rahim kembali mengecil</li>
+                        <li>Payudara memproduksi ASI</li>
+                        <li>Penyembuhan luka jahitan</li>
+                        <li>Perubahan hormonal</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🛀</div>
+                    <h3>Perawatan Diri</h3>
+                    <p>Tips untuk pemulihan yang optimal:</p>
+                    <ul>
+                        <li>Jaga kebersihan area intim</li>
+                        <li>Istirahat yang cukup</li>
+                        <li>Nutrisi untuk produksi ASI</li>
+                        <li>Senam nifas ringan</li>
+                        <li>Hindari aktivitas berat</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">💭</div>
+                    <h3>Kesehatan Mental</h3>
+                    <p>Perhatikan aspek psikologis:</p>
+                    <ul>
+                        <li>Baby blues normal terjadi</li>
+                        <li>Dukungan keluarga penting</li>
+                        <li>Waspadai depresi postpartum</li>
+                        <li>Komunikasi dengan pasangan</li>
+                        <li>Jangan ragu minta bantuan</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="bayi">
+            <h2 class="section-title">Perawatan Bayi Baru Lahir</h2>
+            <p class="section-subtitle">Panduan lengkap merawat buah hati di hari-hari pertama kehidupannya</p>
+
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">🍼</div>
+                    <h3>ASI Eksklusif</h3>
+                    <p><strong>0-6 bulan: Hanya ASI</strong></p>
+                    <ul>
+                        <li>ASI adalah makanan terbaik</li>
+                        <li>Susui sesering mungkin</li>
+                        <li>IMD (Inisiasi Menyusui Dini)</li>
+                        <li>Teknik pelekatan yang benar</li>
+                        <li>Konsultasi jika kesulitan</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🛁</div>
+                    <h3>Perawatan Harian</h3>
+                    <p>Rutinitas perawatan bayi sehari-hari:</p>
+                    <ul>
+                        <li>Mandikan 2x sehari dengan air hangat</li>
+                        <li>Bersihkan tali pusat dengan alkohol</li>
+                        <li>Ganti popok secara teratur</li>
+                        <li>Jaga kehangatan tubuh bayi</li>
+                        <li>Hindari bedak dan lotion berlebih</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">💉</div>
+                    <h3>Imunisasi Wajib</h3>
+                    <p>Jadwal vaksinasi untuk perlindungan optimal:</p>
+                    <ul>
+                        <li>Hepatitis B (0-7 hari)</li>
+                        <li>BCG dan Polio (1 bulan)</li>
+                        <li>DPT, HiB, Polio (2-4 bulan)</li>
+                        <li>Campak (9 bulan)</li>
+                        <li>Ikuti jadwal imunisasi</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>🚨 Tanda Bahaya pada Bayi</h3>
+                <p><strong>Segera bawa ke dokter jika bayi:</strong></p>
+                <ul>
+                    <li>Tidak mau menyusu</li>
+                    <li>Demam tinggi (>38°C)</li>
+                    <li>Sesak napas atau napas cepat</li>
+                    <li>Kuning berlebihan</li>
+                    <li>Muntah terus-menerus</li>
+                    <li>Diare dengan tanda dehidrasi</li>
+                    <li>Kejang atau lemas</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Layanan Kesehatan Ibu & Anak</h2>
+            <p class="section-subtitle">Akses layanan kesehatan berkualitas untuk ibu dan anak di seluruh Indonesia</p>
+            
+            <div class="tips-grid">
+                <div class="tip-item">
+                    <h4>🏥 Puskesmas</h4>
+                    <p>Pemeriksaan kehamilan, persalinan normal, KB, dan imunisasi dengan biaya terjangkau atau gratis melalui BPJS Kesehatan.</p>
+                </div>
+                <div class="tip-item">
+                    <h4>👶 Posyandu</h4>
+                    <p>Pemantauan tumbuh kembang bayi, imunisasi dasar, konsultasi gizi, dan pemberian vitamin untuk balita.</p>
+                </div>
+                <div class="tip-item">
+                    <h4>🏨 Rumah Sakit</h4>
+                    <p>Persalinan dengan komplikasi, perawatan NICU, bedah caesar, dan layanan dokter spesialis kandungan.</p>
+                </div>
+                <div class="tip-item">
+                    <h4>👩‍⚕️ Bidan Praktik</h4>
+                    <p>Pemeriksaan kehamilan rutin, persalinan normal, perawatan nifas, dan konsultasi laktasi.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>MaternalCare</h4>
+                <p>Platform informasi kesehatan ibu dan anak yang terpercaya untuk keluarga Indonesia.</p>
+                <div class="social-links">
+                    <a href="#" title="Instagram">📱</a>
+                    <a href="#" title="Facebook">👥</a>
+                    <a href="#" title="WhatsApp">💬</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Informasi</h4>
+                <a href="#kehamilan">Masa Kehamilan</a>
+                <a href="#persalinan">Proses Persalinan</a>
+                <a href="#nifas">Masa Nifas</a>
+                <a href="#bayi">Perawatan Bayi</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Layanan Darurat</h4>
+                <p>Ambulans: 118 / 119</p>
+                <p>BPJS Kesehatan: 1500 400</p>
+                <p>Puskesmas 24 Jam</p>
+                <p>Hotline COVID-19: 119 ext 9</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Disclaimer</h4>
+                <p>Informasi di website ini bersifat edukatif. Selalu konsultasikan kondisi Anda dengan tenaga kesehatan profesional.</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 MaternalCare Indonesia. Informasi Kesehatan Ibu & Anak.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Dibuat dengan ❤️ untuk keluarga Indonesia</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        
+        function toggleMenu() {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        }
+        
+        function closeMenu() {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+        }
+        
+        hamburger.addEventListener('click', toggleMenu);
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!hamburger.contains(event.target) && !navLinks.contains(event.target)) {
+                closeMenu();
+            }
+        });
+        
+        // Close menu on scroll
+        window.addEventListener('scroll', closeMenu);
+    </script>
+</body>
+</html>
